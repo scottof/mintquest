@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+!.env.example
+# never commit key material
+*.key
+*.mnemonic
+.gnokey/
+.DS_Store
+# local tooling (machine-specific paths)
+.claude/
+*.tsbuildinfo
