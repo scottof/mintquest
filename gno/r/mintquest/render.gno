@@ -3,6 +3,7 @@ package mintquest
 import (
 	"chain/runtime"
 	"chain/runtime/unsafe"
+	"math"
 	"strconv"
 	"strings"
 
@@ -168,19 +169,32 @@ func lookup(symbol string) *launch {
 	return v.(*launch)
 }
 
-func progressBar(n, total int64, width int) string {
-	filled := 0
-	if total > 0 {
-		filled = int(n * int64(width) / total)
+// basisPoints returns n/total in 1/10000ths, clamped to [0, 10000]. Supplies
+// reach 1e18 base units, so n*10000 would overflow int64; for large values
+// divide total first instead.
+func basisPoints(n, total int64) int64 {
+	if total <= 0 || n <= 0 {
+		return 0
 	}
+	var bp int64
+	if n > math.MaxInt64/10_000 {
+		bp = n / (total / 10_000)
+	} else {
+		bp = n * 10_000 / total
+	}
+	if bp > 10_000 {
+		bp = 10_000
+	}
+	return bp
+}
+
+func progressBar(n, total int64, width int) string {
+	filled := int(basisPoints(n, total) * int64(width) / 10_000)
 	return "`" + strings.Repeat("█", filled) + strings.Repeat("░", width-filled) + "`"
 }
 
 func percent(n, total int64) string {
-	if total == 0 {
-		return "0%"
-	}
-	bp := n * 10_000 / total // basis points
+	bp := basisPoints(n, total)
 	return strconv.FormatInt(bp/100, 10) + "." + pad2(bp%100) + "%"
 }
 

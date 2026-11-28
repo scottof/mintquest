@@ -105,7 +105,10 @@ export function PlayPanel({ launch, onMinted }: Props) {
     setStatus({ kind: "submitting" });
     const seconds = elapsed;
     try {
-      await callRealm(account.address, "Solve", [launch.symbol, String(challenge.epoch), moves]);
+      // Replay cost grows with the number of moves: measured ~11M gas for a
+      // 12-move 3x3 solve and under 60M for the 600-move worst case.
+      const gasWanted = 30_000_000 + moves.length * 100_000;
+      await callRealm(account.address, "Solve", [launch.symbol, String(challenge.epoch), moves], gasWanted);
       const amount = launch.reward < launch.remaining ? launch.reward : launch.remaining;
       setStatus({ kind: "minted", amount, moves: moves.length, seconds });
       onMinted();

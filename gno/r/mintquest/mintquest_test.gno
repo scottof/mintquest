@@ -259,6 +259,21 @@ func TestAmountFormat(t *testing.T) {
 	uassert.Equal(t, "0.000001", amount(1))
 	uassert.Equal(t, "1,000,000", amount(1_000_000*unit))
 	uassert.Equal(t, "12.50%", percent(125, 1000))
+	uassert.Equal(t, "0.00%", percent(0, 0))
+}
+
+// Max supply is 1e18 base units: ratios must not overflow int64.
+func TestRatiosAtMaxSupply(cur realm, t *testing.T) {
+	max := MaxWholeSupply * unit
+	uassert.Equal(t, "10.00%", percent(max/10, max))
+	uassert.Equal(t, "100.00%", percent(max, max))
+	uassert.Equal(t, "`"+strings.Repeat("█", 5)+strings.Repeat("░", 5)+"`", progressBar(max/2, max, 10))
+
+	reset()
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Launch(cross(cur), "Whale", "WHALE", MaxWholeSupply, 1, 1000, 3, 5, 0, 0, 0)
+	uassert.True(t, strings.Contains(Render(""), "10.00%"), Render(""))
+	uassert.True(t, strings.Contains(Render("WHALE"), "10.00%"), Render("WHALE"))
 }
 
 func solveBFS(start slidepuzzle.Board, maxDepth int) (string, bool) {

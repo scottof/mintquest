@@ -101,8 +101,9 @@ export async function callRealm(caller: string, func: string, args: string[], ga
   const res = await adena().DoContract({
     messages: [{ type: "/vm.m_call", value: { caller, send: "", pkg_path: config.pkgPath, func, args } }],
     gasWanted,
-    // Onyx price floor is 1ugnot per 1000 gas; pay 2x for headroom.
-    gasFee: Math.ceil(gasWanted / 500),
+    // Onyx price floor is 1ugnot per 1000 gas. The whole fee is charged
+    // whatever gas is used, so keep the margin small.
+    gasFee: Math.ceil((gasWanted * 1.5) / 1000),
   });
   if (res.status !== "success") {
     const detail = typeof res.data === "object" && res.data ? JSON.stringify(res.data) : "";
