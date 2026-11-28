@@ -28,8 +28,10 @@ P_PATH="gno.land/p/$NAMESPACE/slidepuzzle/v0"
 R_PATH="gno.land/r/$NAMESPACE/mintquest/v0"
 
 tx() {
-  "$GNOKEY" maketx "$@" -broadcast -chainid "$CHAIN_ID" -remote "$REMOTE" \
-    "${HOME_FLAG[@]}" -insecure-password-stdin "$KEY" <"$PASSWORD_FILE"
+  # gnokey reads one line: add the newline a password file may lack.
+  printf '%s\n' "$(cat "$PASSWORD_FILE")" |
+    "$GNOKEY" maketx "$@" -broadcast -chainid "$CHAIN_ID" -remote "$REMOTE" \
+      "${HOME_FLAG[@]}" -insecure-password-stdin "$KEY"
 }
 
 status() {

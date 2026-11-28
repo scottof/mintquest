@@ -9,6 +9,17 @@
 | Web app | https://scottof.github.io/mintquest/ |
 | Network | Gno.land Onyx testnet, chain id `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443` |
 | Wallet | [Adena](https://adena.app) |
+| Demo token | [$TAVERN](https://onyx.testnets.gno.land/r/nym-scottof001/mintquest/v0:TAVERN): 21M supply, 100 per solve, 3×3 puzzles, no premine |
+
+### Deployment proof (Onyx, `v1.8.0-rc.1`)
+
+| Step | Tx hash | Gas used |
+|---|---|---|
+| Register `nym-scottof001` | `ei4SWhYkykZ2PorZ4VYcNZXra6MI6XmE8ozfCZnnnPc=` | 31.4M |
+| Deploy `p/…/slidepuzzle/v0` | `hTsdvmxHOOKtCRFG+o5RPT6CDEK4mej7T+3vzA2eJE8=` | 19.2M |
+| Deploy `r/…/mintquest/v0` | `Uk92UyB0tTMMgqz82nr4vLMRucTtc0DoVGjvV1mNd5U=` | 53.5M |
+| `Launch` $TAVERN | `q0g9DQdSkdnmI8BWc++iMHn6EqbKD923frX25wigJiQ=` | 14.5M |
+| First `Solve` (20 moves, 100 $TAVERN minted) | `bfBIc7atC5ZJYaxoTMvLJSvDy241aqsZuPV03mLCSf0=` | 12.0M |
 
 > Built for the Gnome Tavern hackathon. MintQuest is an independent project, not affiliated with or endorsed by Gno.land.
 
