@@ -32,6 +32,9 @@ export function Home() {
             <a className="btn btn-ghost btn-lg" href="#launches">
               Start mining
             </a>
+            <a className="btn btn-ghost btn-lg" href="#/demo">
+              ▶ Watch the demo
+            </a>
           </div>
         </div>
         <HeroBoard />

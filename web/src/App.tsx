@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { config, realmWebUrl } from "./config";
 import { formatAmount, shortAddr } from "./format";
+import { DemoPage } from "./components/DemoPage";
 import { Home } from "./components/Home";
 import { LaunchForm } from "./components/LaunchForm";
 import { TokenPage } from "./components/TokenPage";
 import { useWallet } from "./wallet-context";
 
-type Route = { page: "home" } | { page: "launch" } | { page: "token"; symbol: string };
+type Route = { page: "home" } | { page: "launch" } | { page: "demo" } | { page: "token"; symbol: string };
 
 function parseRoute(hash: string): Route {
   const h = hash.replace(/^#/, "");
   if (h === "/launch") return { page: "launch" };
+  if (h === "/demo") return { page: "demo" };
   const m = h.match(/^\/t\/([^/]+)$/);
   if (m) return { page: "token", symbol: decodeURIComponent(m[1]) };
   return { page: "home" };
@@ -35,6 +37,7 @@ export function App() {
       <main className="main">
         {route.page === "home" && <Home />}
         {route.page === "launch" && <LaunchForm />}
+        {route.page === "demo" && <DemoPage />}
         {route.page === "token" && <TokenPage key={route.symbol} symbol={route.symbol} />}
       </main>
       <footer className="footer">
@@ -66,6 +69,7 @@ function Header() {
         MintQuest
       </a>
       <nav className="nav">
+        <a href="#/demo">Demo</a>
         <a href="#/launch">Launch</a>
         <span className="net" title={config.rpcUrl}>
           <i /> {config.chainId}
