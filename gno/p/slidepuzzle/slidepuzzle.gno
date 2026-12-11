@@ -13,6 +13,8 @@
 // Moves are encoded as a string of the letters U, D, L, R: the direction in
 // which the EMPTY cell moves. "U" means the tile above the empty cell slides
 // down into it.
+//
+// Used by gno.land/r/nym-scottof001/mintquest/v0.
 package slidepuzzle
 
 import (
