@@ -11,7 +11,8 @@ export function DemoPage() {
       <p className="eyebrow">Demo · 1:40</p>
       <h1>MintQuest in action</h1>
       <p className="lede">
-        Launching a token, solving the puzzle, and a real solve verified and minted on the gno.land Onyx testnet.
+        Launching a token, solving the puzzle, and a real solve verified and minted on-chain. Recorded on the gno.land
+        Onyx testnet before the mainnet launch; the same realm now runs on mainnet.
       </p>
       <video className="demo-video card" src={VIDEO} poster="./mintquest-demo-poster.jpg" controls playsInline preload="metadata">
         Your browser can't play this video. <a href={VIDEO}>Download it</a>.

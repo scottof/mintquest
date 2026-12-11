@@ -101,7 +101,7 @@ export async function callRealm(caller: string, func: string, args: string[], ga
   const res = await adena().DoContract({
     messages: [{ type: "/vm.m_call", value: { caller, send: "", pkg_path: config.pkgPath, func, args } }],
     gasWanted,
-    // Onyx price floor is 1ugnot per 1000 gas. The whole fee is charged
+    // Mainnet and Onyx price floor is 1ugnot per 1000 gas. The whole fee is charged
     // whatever gas is used, so keep the margin small.
     gasFee: Math.ceil((gasWanted * 1.5) / 1000),
   });

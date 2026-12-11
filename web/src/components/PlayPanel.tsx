@@ -233,11 +233,16 @@ export function PlayPanel({ launch, onMinted }: Props) {
           {status.kind === "error" && <p className="error">{status.message}</p>}
           {lowGas && (
             <p className="note">
-              You need a little testnet GNOT for gas.{" "}
-              <a href={config.faucetUrl} target="_blank" rel="noreferrer">
-                Get some from the faucet
-              </a>
-              .
+              You need a little GNOT in this wallet to pay gas (a solve costs about 0.05 GNOT).
+              {config.faucetUrl && (
+                <>
+                  {" "}
+                  <a href={config.faucetUrl} target="_blank" rel="noreferrer">
+                    Get testnet GNOT from the faucet
+                  </a>
+                  .
+                </>
+              )}
             </p>
           )}
         </>
