@@ -4,14 +4,26 @@
 
 | | |
 |---|---|
-| Realm (testnet) | [`gno.land/r/nym-scottof001/mintquest/v0`](https://onyx.testnets.gno.land/r/nym-scottof001/mintquest/v0) |
-| Puzzle package | [`gno.land/p/nym-scottof001/slidepuzzle/v0`](https://onyx.testnets.gno.land/p/nym-scottof001/slidepuzzle/v0) |
+| Realm (mainnet) | [`gno.land/r/nym-scottof001/mintquest/v0`](https://gno.land/r/nym-scottof001/mintquest/v0) |
+| Puzzle package | [`gno.land/p/nym-scottof001/slidepuzzle/v0`](https://gno.land/p/nym-scottof001/slidepuzzle/v0) |
 | Web app | https://scottof.github.io/mintquest/ |
-| Network | Gno.land Onyx testnet, chain id `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443` |
+| Network | Gno.land mainnet, chain id `gnoland-1`, RPC `https://rpc.gno.land:443` |
 | Wallet | [Adena](https://adena.app) |
-| Demo token | [$TAVERN](https://onyx.testnets.gno.land/r/nym-scottof001/mintquest/v0:TAVERN): 21M supply, 100 per solve, 3×3 puzzles, no premine |
+| Demo token | [$TAVERN](https://gno.land/r/nym-scottof001/mintquest/v0:TAVERN): 21M supply, 100 per solve, 3×3 puzzles, no premine |
 
-### Deployment proof (Onyx, `v1.8.0-rc.1`)
+### Deployment proof (mainnet, `gnoland-1`)
+
+| Step | Tx hash | Block | Gas used |
+|---|---|---|---|
+| Register `nym-scottof001` | `JpE1sl8KMr48GtWg3NEwkSv19bTbjQowGJfPHK1xXeY=` | 2211057 | 31.6M |
+| Deploy `p/…/slidepuzzle/v0` | `epqC1h9o/Eao+iQYBpbuw2pF3K9yjoZVwaU+Rm1VuB4=` | 2213012 | 19.5M |
+| Deploy `r/…/mintquest/v0` | `cz3cYKRziUSnDK69Hjx4K6dKxDiqBwXhFqjwIoxB/FY=` | 2332788 | 53.5M |
+| `Launch` $TAVERN | `v4wXAZo9ddDWomemmyn7frAd7SwUJwnM3oPNi3Z5ges=` | 2343956 | 15.1M |
+| First `Solve` (16 moves, 100 $TAVERN minted) | `RQ2LDDYDrohZMkCNAeqGVbtJ9HbYPVfPhzdN1wjEnnI=` | 2343960 | 11.8M |
+
+### Earlier testnet deployment (Onyx, `onyx-1`)
+
+The same realm also runs on the [Onyx testnet](https://onyx.testnets.gno.land/r/nym-scottof001/mintquest/v0), deployed from the same key.
 
 | Step | Tx hash | Gas used |
 |---|---|---|
@@ -49,15 +61,17 @@ A puzzle can't prove someone is human, and MintQuest doesn't claim it does. A de
 
 ### Web app
 
-Open the [web app](https://scottof.github.io/mintquest/), connect Adena (the app asks it to switch to `onyx-1`), pick a launch and play. Drag or tap tiles next to the gap, or use the arrow keys. When the board is solved, **Claim** sends the `Solve` transaction. Without a wallet you can still play practice boards.
+Open the [web app](https://scottof.github.io/mintquest/), connect Adena (the app asks it to switch to `gnoland-1`), pick a launch and play. Drag or tap tiles next to the gap, or use the arrow keys. When the board is solved, **Claim** sends the `Solve` transaction. Without a wallet you can still play practice boards.
 
-You need some testnet GNOT for gas: get it from the [faucet](https://faucet.gno.land). A solve uses about 11M gas (about 0.01 GNOT). The first solve per wallet also pays a small storage deposit.
+You need some GNOT for gas. A typical solve uses about 12M gas and the app attaches a fee of about 0.05 GNOT. The first solve per wallet also pays a storage deposit of up to about 0.5 GNOT.
+
+To try it without real GNOT, run the web app against Onyx (see `web/.env.example`) and use the [testnet faucet](https://faucet.gno.land).
 
 ### gnoweb only
 
 The realm is fully usable from gnoweb, no app needed:
 
-- [Home](https://onyx.testnets.gno.land/r/nym-scottof001/mintquest/v0): all launches, plus a form to launch a token.
+- [Home](https://gno.land/r/nym-scottof001/mintquest/v0): all launches, plus a form to launch a token.
 - `…/mintquest/v0:SYMBOL`: stats, leaderboard and recent solves.
 - `…/mintquest/v0:SYMBOL/play/<your g1 address>`: your current puzzle as a grid, with a solve form pre-filled with the symbol and epoch. Type your moves and sign with Adena.
 
@@ -67,18 +81,18 @@ The realm is fully usable from gnoweb, no app needed:
 # Launch: name, symbol, maxSupply, rewardPerSolve, creatorShareBps, puzzleSize, puzzleDepth, cooldownBlocks, maxPerAddress, startDelayBlocks
 gnokey maketx call -pkgpath gno.land/r/nym-scottof001/mintquest/v0 -func Launch \
   -args "Tavern Coin" -args TAVERN -args 1000000 -args 100 -args 0 -args 3 -args 20 -args 10 -args 10000 -args 0 \
-  -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid onyx-1 \
-  -remote https://rpc.onyx.testnets.gno.land:443 YOURKEY
+  -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid gnoland-1 \
+  -remote https://rpc.gno.land:443 YOURKEY
 
 # Read your puzzle
-gnokey query vm/qeval -remote https://rpc.onyx.testnets.gno.land:443 \
+gnokey query vm/qeval -remote https://rpc.gno.land:443 \
   -data 'gno.land/r/nym-scottof001/mintquest/v0.Challenge("TAVERN", "g1...")'
 
 # Solve it
 gnokey maketx call -pkgpath gno.land/r/nym-scottof001/mintquest/v0 -func Solve \
   -args TAVERN -args <epoch> -args <moves> \
-  -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid onyx-1 \
-  -remote https://rpc.onyx.testnets.gno.land:443 YOURKEY
+  -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid gnoland-1 \
+  -remote https://rpc.gno.land:443 YOURKEY
 ```
 
 ## Realm API
@@ -108,10 +122,10 @@ gnowork.toml         Gno workspace marker
 
 ## Development
 
-Requirements: Go, Node 20+, and a `gno`/`gnokey`/`gnodev` toolchain that matches the target chain. Onyx runs `v1.8.0-rc.1`:
+Requirements: Go, Node 20+, and a `gno`/`gnokey`/`gnodev` toolchain that matches the target chain. Mainnet runs `v1.8.1`:
 
 ```bash
-git clone --depth 1 --branch v1.8.0-rc.1 https://github.com/gnolang/gno.git
+git clone --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git
 cd gno && go install ./gnovm/cmd/gno ./gno.land/cmd/gnokey && (cd contribs/gnodev && go install .)
 ```
 
