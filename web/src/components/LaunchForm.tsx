@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { callRealm } from "../gno/wallet";
+import { markPendingLaunch } from "../pendingLaunch";
 import { useWallet } from "../wallet-context";
 
 const presets = {
@@ -53,6 +54,7 @@ export function LaunchForm() {
         cap,
         delay,
       ]);
+      markPendingLaunch(symbol);
       window.location.hash = `#/t/${encodeURIComponent(symbol)}`;
     } catch (err) {
       setError((err as Error).message);

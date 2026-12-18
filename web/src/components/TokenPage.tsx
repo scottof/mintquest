@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { config, realmWebUrl } from "../config";
 import { getBalance, getLaunch, getLeaderboard, getRecent, type Launch, type Miner, type SolveEntry } from "../gno/api";
 import { blocksToTime, formatAmount, percent, shortAddr } from "../format";
+import { clearPendingLaunch, isPendingLaunch } from "../pendingLaunch";
 import { useWallet } from "../wallet-context";
 import { PlayPanel } from "./PlayPanel";
 
@@ -12,6 +13,7 @@ export function TokenPage({ symbol }: { symbol: string }) {
   const [recent, setRecent] = useState<SolveEntry[]>([]);
   const [balance, setBalance] = useState<bigint | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(() => isPendingLaunch(symbol));
 
   const load = useCallback(async () => {
     try {
@@ -20,16 +22,21 @@ export function TokenPage({ symbol }: { symbol: string }) {
       setBoard(lb);
       setRecent(rs);
       setError(null);
+      setConfirming(false);
+      clearPendingLaunch(symbol);
     } catch (e) {
       setError((e as Error).message);
+      setConfirming(isPendingLaunch(symbol));
     }
   }, [symbol]);
 
+  // Poll fast while a just-sent Launch is still confirming, then every 15s.
+  const fastPoll = confirming && !launch;
   useEffect(() => {
     void load();
-    const t = setInterval(() => void load(), 15_000);
+    const t = setInterval(() => void load(), fastPoll ? 2_000 : 15_000);
     return () => clearInterval(t);
-  }, [load]);
+  }, [load, fastPoll]);
 
   useEffect(() => {
     if (!account) return setBalance(null);
@@ -38,6 +45,14 @@ export function TokenPage({ symbol }: { symbol: string }) {
       .catch(() => setBalance(null));
   }, [account, symbol, launch?.minted]);
 
+  if (fastPoll) {
+    return (
+      <div className="card empty" aria-busy="true">
+        <h2>Confirming ${symbol}…</h2>
+        <p className="muted">Your launch was sent. Waiting for the token to appear on-chain, usually a few seconds.</p>
+      </div>
+    );
+  }
   if (error && !launch) {
     return (
       <div className="card empty">
